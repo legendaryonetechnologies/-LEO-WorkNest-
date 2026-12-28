@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* LEO WorkNest Brand Palette: Warm White, Forest Green, Graphite */
+  --color-forest-50: #eff6f2;
+  --color-forest-100: #d9ebdf;
+  --color-forest-200: #b6d7c3;
+  --color-forest-300: #86bc9e;
+  --color-forest-400: #559c77;
+  --color-forest-500: #347f5b;
+  --color-forest-600: #236547;
+  --color-forest-700: #1b4e38;
+  --color-forest-800: #163d2d;
+  --color-forest-900: #123125;
+  --color-forest-950: #0b1f17;
+
+  --color-warm-50: #faf9f6;
+  --color-warm-100: #f4f2ec;
+  --color-warm-200: #e8e4da;
+  --color-warm-300: #d5cfc1;
+  --color-warm-400: #b5ad9c;
+  --color-warm-500: #8e8675;
+
+  --color-graphite-50: #f6f7f6;
+  --color-graphite-100: #e4e7e5;
+  --color-graphite-200: #c8cecb;
+  --color-graphite-300: #a3aca7;
+  --color-graphite-400: #7a847e;
+  --color-graphite-500: #5e6862;
+  --color-graphite-600: #48504b;
+  --color-graphite-700: #373d39;
+  --color-graphite-800: #262b28;
+  --color-graphite-900: #1c201d;
+  --color-graphite-950: #111513;
+
+  --color-canvas: var(--wn-canvas);
+  --color-surface: var(--wn-surface);
+  --color-surface-muted: var(--wn-surface-muted);
+  --color-border: var(--wn-border);
+  --color-border-strong: var(--wn-border-strong);
+  --color-ink: var(--wn-ink);
+  --color-ink-muted: var(--wn-ink-muted);
+  --color-accent: var(--wn-accent);
+  --color-accent-hover: var(--wn-accent-hover);
+  --color-accent-soft: var(--wn-accent-soft);
+
+  --font-sans: "Plus Jakarta Sans", "Instrument Sans", system-ui, -apple-system, sans-serif;
+  --font-display: "Instrument Sans", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --wn-canvas: #f7f5f0;
+  --wn-surface: #ffffff;
+  --wn-surface-muted: #f1eee7;
+  --wn-border: #e3dfd4;
+  --wn-border-strong: #cdc7b8;
+  --wn-ink: #1f2421;
+  --wn-ink-muted: #5c6560;
+  --wn-accent: #1b4e38;
+  --wn-accent-hover: #143c2b;
+  --wn-accent-soft: #e7f2ec;
+  color-scheme: light;
+}
+
+.dark {
+  --wn-canvas: #0f1412;
+  --wn-surface: #161d19;
+  --wn-surface-muted: #1e2722;
+  --wn-border: #28332d;
+  --wn-border-strong: #394840;
+  --wn-ink: #f3f1eb;
+  --wn-ink-muted: #a2ada7;
+  --wn-accent: #3d9a6d;
+  --wn-accent-hover: #4eb281;
+  --wn-accent-soft: #1a3327;
+  color-scheme: dark;
+}
+
+@layer base {
+  * {
+    border-color: var(--wn-border);
+  }
+  body {
+    background-color: var(--wn-canvas);
+    color: var(--wn-ink);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(92, 101, 96, 0.35);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(92, 101, 96, 0.55);
+}
+
+/* Print Styles */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .print-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+  }
+}
+
+.print-only {
+  display: none;
+}
+
+/* Toast entrance */
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+.animate-toast {
+  animation: slideInRight 0.2s ease-out;
+}
